@@ -17,7 +17,7 @@ export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
   const { title, description, tags, tech, image, demoUrl, repoUrl, isPrivate } = project;
   const primaryUrl = demoUrl ?? repoUrl;
 
-  const thumbnail: ReactNode = (
+  const thumbnail: ReactNode = image ? (
     <>
       {/* Skeleton shown until the thumbnail loads */}
       <div className="absolute inset-0 animate-pulse bg-muted" />
@@ -34,6 +34,22 @@ export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
         </span>
       )}
     </>
+  ) : (
+    <div className="flex h-full w-full flex-col justify-between bg-secondary p-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-xs uppercase tracking-wider text-accent">
+          {tags.join(" · ")}
+        </span>
+        {demoUrl && (
+          <span className="rounded bg-foreground px-2 py-0.5 font-mono text-xs text-background">
+            Live demo
+          </span>
+        )}
+      </div>
+      <span className="font-mono text-lg font-semibold tracking-tight text-foreground">
+        {title}
+      </span>
+    </div>
   );
 
   return (

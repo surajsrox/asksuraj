@@ -1,5 +1,5 @@
 /**
- * Wordmark — the askJun logotype. Always a plain link home; it never clears the chat.
+ * Wordmark — the askSuraj logotype. Always a plain link home; it never clears the chat.
  */
 import { Link } from "wouter";
 import { cn } from "@/lib/utils";
@@ -12,10 +12,10 @@ export function Wordmark({ className }: WordmarkProps) {
   return (
     <Link
       href="/"
-      aria-label="askJun home"
+      aria-label="askSuraj home"
       className={cn("font-mono text-foreground transition-opacity hover:opacity-70", className)}
     >
-      ask<span className="text-accent">Jun</span>
+      ask<span className="text-accent">Suraj</span>
     </Link>
   );
 }

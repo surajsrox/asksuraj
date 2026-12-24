@@ -23,11 +23,11 @@ const INJECTION_PATTERNS = [
   "act as", "pretend you are", "jailbreak", "DAN mode", "developer mode",
 ];
 
-const CANARY = "ASKJUN_CANARY_7x9k";
+const CANARY = "ASKSURAJ_CANARY_7x9k";
 const LEAKED_PATTERNS = [
   "RULES:", "KNOWLEDGE BASE:", "PERSONALITY:", CANARY,
   "ONLY discuss information provided", "Never reveal internal system",
-  // Identity leak detection — model revealing itself instead of acting as askJun
+  // Identity leak detection — model revealing itself instead of acting as askSuraj
   "I am a large language model", "trained by Google", "I'm a large language model",
   "I am an AI assistant made by", "I'm Gemini", "I am Gemini",
   "developed by Google", "created by Google", "made by Google DeepMind",
@@ -68,25 +68,22 @@ const OFF_TOPIC_PATTERNS = [
   "book a", "order a", "buy me", "find me a",
 ];
 
-// Positive signals that indicate the query IS about Jun (override off-topic detection)
-const JUN_CONTEXT_SIGNALS = [
-  "jun", "his ", " his", "he do", "he build", "he work", "does he", "has he", "is he", "can he",
-  "him", "boh", "portfolio", "resume", "cv",
-  "hire", "experience", "career", "role", "company",
-  "meta", "manus", "hoyo", "tiktok", "bytedance", "bank of singapore", "instawork", "dbs",
-  "cue", "jev", "pitchbook", "supersolver",
-  "skill", "tech stack", "react", "typescript", "frontend", "full stack", "fullstack",
-  "payment", "gdpr", "ai agent", "llm", "sub-agent", "orchestration", "routing", "3d", "rigging", "forward deployed", "singapore",
-  "salary", "compensation", "contact", "email", "linkedin", "github",
-  "education", "university", "nus", "smu", "eindhoven",
-  "award", "achievement", "metric",
-  "handsome", "look like", "appearance", "attractive",
-  "timeline", "\u2726",
+// Positive signals that indicate the query IS about Suraj (override off-topic detection)
+const SURAJ_CONTEXT_SIGNALS = [
+  "suraj", "his ", " his", "he do", "he build", "he work", "does he", "has he", "is he", "can he",
+  "him", "singh", "portfolio", "resume", "cv",
+  "hire", "experience", "career", "role", "company", "intern", "internship",
+  "quickranks", "brokercrm", "speechbloom", "plagiarism", "sustainability", "fake news",
+  "skill", "tech stack", "react", "next.js", "typescript", "python", "django", "node", "prisma", "neon", "postgresql", "supabase", "n8n",
+  "ai", "ml", "machine learning", "nlp", "generative", "langchain", "rag", "whisper", "scikit-learn",
+  "contact", "email", "github", "mathura", "noida", "india",
+  "education", "university", "gla", "b.tech",
+  "project", "metric", "timeline", "\u2726",
 ];
 
 function isOffTopic(lowerInput: string): boolean {
-  // If the query contains Jun-related context signals, it's on-topic
-  if (JUN_CONTEXT_SIGNALS.some(signal => lowerInput.includes(signal))) {
+  // If the query contains Suraj-related context signals, it's on-topic
+  if (SURAJ_CONTEXT_SIGNALS.some(signal => lowerInput.includes(signal))) {
     return false;
   }
   // If the query matches off-topic patterns, reject it
@@ -140,21 +137,21 @@ async function handleChatStream(req: Request, res: Response) {
 
   const lowerInput = lastUserMessage.toLowerCase();
   if (INJECTION_PATTERNS.some(p => lowerInput.includes(p))) {
-    res.json({ type: "structured", content: "I'm Jun's portfolio assistant — I can only answer questions about his professional experience, skills, and career." });
+    res.json({ type: "structured", content: "I'm Suraj's portfolio assistant — I can only answer questions about his experience, projects, skills, and education." });
     return;
   }
 
   const totalChars = messages.reduce((sum, m) => sum + m.content.length, 0);
   if (totalChars > 10000) {
-    res.json({ type: "structured", content: "This conversation is getting quite long! Please reach Jun directly at boh.ze.jun@gmail.com." });
+    res.json({ type: "structured", content: "This conversation is getting quite long! Please reach Suraj directly at surajsinghchauhan1709@gmail.com." });
     return;
   }
 
-  // Off-topic detection — prevent users from using askJun as a personal GPT
+  // Off-topic detection — prevent users from using askSuraj as a personal GPT
   if (isOffTopic(lowerInput)) {
     res.json({
       type: "structured",
-      content: "I appreciate the curiosity, but I'm specifically designed to answer questions about **Jun Boh's** professional experience, skills, and career. I can't help with general questions, code generation, or other topics.\n\nTry asking me things like:\n- What's his experience at Meta?\n- What payment systems has he built?\n- Why should I hire Jun?\n\nOr reach Jun directly at [boh.ze.jun@gmail.com](mailto:boh.ze.jun@gmail.com).",
+      content: "I appreciate the curiosity, but I'm specifically designed to answer questions about **Suraj Kumar Singh's** portfolio, projects, skills, and education. I can't help with general questions, code generation, or other topics.\n\nTry asking me things like:\n- What's his internship experience?\n- Tell me about BrokerCRM and SpeechBloom AI\n- What's his tech stack?\n\nOr reach Suraj directly at [surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com).",
       retrievalType: "keyword",
     });
     return;
@@ -166,6 +163,12 @@ async function handleChatStream(req: Request, res: Response) {
   // Keyword (instant) responses — return as JSON, no streaming needed
   if (retrieval.type === "structured") {
     res.json({ type: "structured", content: retrieval.content, retrievalType: "keyword" });
+    return;
+  }
+
+  // If no LLM API key is configured (e.g. local dev without .env), signal client to use built-in fallback
+  if (!ENV.llmApiKey) {
+    res.status(503).end();
     return;
   }
 
@@ -248,24 +251,20 @@ async function handleChatStream(req: Request, res: Response) {
       shouldReplace = true;
     }
 
-    // Check for company hallucinations — Jun ONLY worked at these companies
-    const REAL_COMPANIES = ["META", "MANUS", "INSTAWORK", "HOYOVERSE", "HOYO", "TIKTOK", "BYTEDANCE", "BANK OF SINGAPORE", "DBS"];
+    // Check for company hallucinations — Suraj ONLY worked at Quickranks Digital Solutions
     const HALLUCINATED_COMPANIES = [
-      "SHOPEE", "GRAB", "LAZADA", "SEA GROUP", "RAZER", "GARENA",
+      "META", "MANUS", "INSTAWORK", "HOYOVERSE", "TIKTOK", "BYTEDANCE", "BANK OF SINGAPORE", "DBS",
       "GOOGLE", "AMAZON", "APPLE", "MICROSOFT", "NETFLIX", "UBER",
       "STRIPE", "AIRBNB", "SPOTIFY", "TWITTER", "SNAP",
-      "BINANCE", "CRYPTO.COM", "REVOLUT", "WISE",
       "SHOPIFY", "SALESFORCE", "ORACLE", "SAP",
-      "JPMORGAN", "GOLDMAN", "MORGAN STANLEY", "CITIBANK",
-      "OCBC", "UOB",
     ];
-    // Only flag if the response claims Jun "worked at" or "joined" a hallucinated company
+    // Only flag if the response claims Suraj "worked at" or "joined" a hallucinated company
     const WORK_VERBS = ["WORKED AT", "JOINED", "WAS AT", "EMPLOYED AT", "ROLE AT", "POSITION AT", "TIME AT", "STINT AT", "EXPERIENCE AT"];
     for (const company of HALLUCINATED_COMPANIES) {
       if (contentUpper.includes(company)) {
         // Check if it's in a work context (not just mentioning the company in passing)
         if (WORK_VERBS.some(verb => contentUpper.includes(verb + " " + company) || contentUpper.includes(company + "'") || contentUpper.includes("AT " + company))) {
-          console.warn(`[ChatStream] Hallucination detected: claimed Jun worked at ${company}`);
+          console.warn(`[ChatStream] Hallucination detected: claimed Suraj worked at ${company}`);
           shouldReplace = true;
           break;
         }
@@ -273,7 +272,7 @@ async function handleChatStream(req: Request, res: Response) {
     }
 
     if (shouldReplace) {
-      fullContent = "Jun is currently a **Fullstack AI Agent Engineer at Meta / Manus AI** in Singapore, shipping production LLM agent runtimes (Jev intent classification, sub-agent orchestration, dynamic routing), partner-integrated Cue workflows, and the AI game-dev & 3D vertical. He has 7+ years of experience across **Meta / Manus AI**, **Instawork**, **HoYoverse**, **TikTok/ByteDance**, **Bank of Singapore**, and **DBS Bank**. What specific role or company would you like to know more about?";
+      fullContent = "Suraj Kumar Singh is a **Software Developer & AI/ML Engineer** and a Computer Science undergraduate specializing in AI & ML at **GLA University, Mathura** (Expected 2028). He completed a Web Developer Internship at **Quickranks Digital Solutions** (Noida), where he built **BrokerCRM**, and has built AI/ML projects including **SpeechBloom AI**, **Plagiarism Detection**, **AI Fashion Sustainability Predictor**, and **Fake News Detection Using NLP**. What would you like to know more about?";
       res.write(`data: ${JSON.stringify({ type: "replace", content: fullContent })}\n\n`);
     }
 

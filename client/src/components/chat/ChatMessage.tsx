@@ -63,7 +63,7 @@ export function ChatMessage({ message, isLast, isStreaming, isTyping, onRegenera
     <div data-msg-id={message.id}>
       <div className="mb-2 flex items-center gap-2.5">
         <span className="h-3 w-3 rounded-[3px] bg-accent" aria-hidden />
-        <span className="font-mono text-[13px] text-foreground">askJun</span>
+        <span className="font-mono text-[13px] text-foreground">askSuraj</span>
       </div>
 
       {message.toolUse && message.toolUse.status && (
@@ -117,7 +117,7 @@ export function ChatMessage({ message, isLast, isStreaming, isTyping, onRegenera
         <>
           {message.showProfileImage && (
             <div className="mt-3 max-w-[280px] overflow-hidden rounded-lg border border-border">
-              <img src="/profile-full.webp" alt="Jun Boh at Meta" className="h-auto w-full" />
+              <img src="/profile-full.webp" alt="Suraj Kumar Singh" className="h-auto w-full" />
             </div>
           )}
           {message.generativeUI === "timeline" && <ChatTimeline />}

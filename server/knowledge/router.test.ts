@@ -9,8 +9,8 @@ describe("resolveKnowledgeDir", () => {
     const dir = resolveKnowledgeDir();
     const files = fs.readdirSync(dir).filter(f => f.endsWith(".md"));
     expect(fs.existsSync(path.join(dir, "_system.md"))).toBe(true);
-    expect(files).toContain("role-meta.md");
-    expect(files.length).toBeGreaterThan(10);
+    expect(files).toContain("role-quickranks.md");
+    expect(files.length).toBeGreaterThanOrEqual(8);
   });
 });
 
@@ -23,7 +23,7 @@ describe("semanticResult", () => {
   it("does not call the model when the system prompt is missing", () => {
     const result = semanticResult("\n\n---", "");
     expect(result.type).toBe("structured");
-    expect(result.content).toContain("boh.ze.jun@gmail.com");
-    expect(result.content).toContain("linkedin.com/in/junboh");
+    expect(result.content).toContain("surajsinghchauhan1709@gmail.com");
+    expect(result.content).toContain("github.com/surajsrox");
   });
 });

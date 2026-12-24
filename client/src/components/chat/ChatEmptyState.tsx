@@ -23,11 +23,11 @@ interface ChatEmptyStateProps {
 }
 
 const PLACEHOLDERS = [
-  "Ask about Jun...",
-  "What's his experience with AI?",
-  "Tell me about his tech stack",
-  "What payment systems did he build?",
-  "Why is he looking for new roles?",
+  "Ask about Suraj...",
+  "What's his experience with AI and ML?",
+  "Tell me about BrokerCRM and SpeechBloom AI",
+  "What's his tech stack?",
+  "What's his education background?",
 ];
 
 const CONTACT_LINK_CLASSES = "font-mono text-[13px] text-muted-foreground transition-colors hover:text-foreground";
@@ -73,8 +73,8 @@ export function ChatEmptyState({
 
         {/* Headline (desktop) */}
         <div className="mb-8 hidden text-center lg:block">
-          <h2 className="text-4xl tracking-tight text-foreground xl:text-5xl">Ask anything about Jun.</h2>
-          <p className="mt-4 font-mono text-sm text-muted-foreground">Answers come from his CV and portfolio.</p>
+          <h2 className="text-4xl tracking-tight text-foreground xl:text-5xl">Ask anything about Suraj.</h2>
+          <p className="mt-4 font-mono text-sm text-muted-foreground">Answers come from his portfolio and projects.</p>
         </div>
 
         <AskInput
@@ -126,7 +126,9 @@ export function ChatEmptyState({
           </div>
           <div className="flex items-center justify-center gap-6 pt-2">
             <a href={`mailto:${PROFILE.email}`} className={CONTACT_LINK_CLASSES}>Email</a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={CONTACT_LINK_CLASSES}>LinkedIn</a>
+            {PROFILE.linkedin && (
+              <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={CONTACT_LINK_CLASSES}>LinkedIn</a>
+            )}
             <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className={CONTACT_LINK_CLASSES}>GitHub</a>
           </div>
         </div>

@@ -35,7 +35,7 @@ export default function Home() {
     messages, input, setInput, isTyping, streamingId, latestAnswerId, usedChips,
     hasMessages, handleSend, handleStopGenerating, handleRegenerate, handleShare, resetConversation,
   } = useChatEngine();
-  usePageTitle("askJun — AI Portfolio");
+  usePageTitle("askSuraj — AI Portfolio");
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -281,8 +281,8 @@ export default function Home() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0 }}
               transition={{ duration: 0.2, ease: "easeOut" as const }}
-              src="/avatar/jun-960.webp"
-              alt="Jun Boh"
+              src="/profile-full.webp"
+              alt="Suraj Kumar Singh"
               className="max-h-[80vh] max-w-[80vw] rounded-xl object-cover shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />

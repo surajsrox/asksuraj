@@ -1,13 +1,13 @@
 /**
  * Safe CV download — validates the PDF is accessible before triggering download.
- * If the file is missing or corrupted, shows a toast directing users to contact Jun.
+ * If the file is missing or corrupted, shows a toast directing users to contact Suraj.
  */
 
 import { toast } from "sonner";
 import { analytics } from "./analytics";
 
-export const CV_URL = "/assets/JunBoh-CV-2026.pdf";
-export const CV_FILENAME = "JunBoh_CV_2026.pdf";
+export const CV_URL = "/assets/SurajKumarSingh-CV.pdf";
+export const CV_FILENAME = "Suraj_Kumar_Singh_CV.pdf";
 
 export async function downloadCV(e?: React.MouseEvent) {
   // Prevent the default <a> download behavior — we'll handle it manually
@@ -47,11 +47,11 @@ export async function downloadCV(e?: React.MouseEvent) {
 
 function showFailureToast() {
   toast.error("CV temporarily unavailable", {
-    description: "Please reach Jun directly for a copy — boh.ze.jun@gmail.com or LinkedIn.",
+    description: "Please reach Suraj directly for a copy — surajsinghchauhan1709@gmail.com.",
     duration: 8000,
     action: {
-      label: "Email Jun",
-      onClick: () => window.open("mailto:boh.ze.jun@gmail.com?subject=Request for CV", "_blank"),
+      label: "Email Suraj",
+      onClick: () => window.open("mailto:surajsinghchauhan1709@gmail.com?subject=Request for CV", "_blank"),
     },
   });
 }

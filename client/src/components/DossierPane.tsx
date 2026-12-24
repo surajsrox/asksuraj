@@ -58,7 +58,9 @@ export function DossierPane({ onAsk, onZoomPortrait }: DossierPaneProps) {
         <DownloadCVLink variant="primary" className="w-full" />
         <div className="flex items-center justify-center gap-6">
           <a href={`mailto:${PROFILE.email}`} className={CONTACT_LINK_CLASSES}>Email</a>
-          <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={CONTACT_LINK_CLASSES}>LinkedIn</a>
+          {PROFILE.linkedin && (
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={CONTACT_LINK_CLASSES}>LinkedIn</a>
+          )}
           <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className={CONTACT_LINK_CLASSES}>GitHub</a>
         </div>
       </div>

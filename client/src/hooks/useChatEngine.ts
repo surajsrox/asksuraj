@@ -34,14 +34,14 @@ const APPEARANCE_KEYWORDS = [
   "handsome", "good looking", "good-looking", "attractive", "cute",
   "hot", "gorgeous", "pretty", "beautiful", "appearance",
   "look like", "looks like", "what does he look",
-  "how does jun look", "how does he look", "jun look", "does he look like",
+  "how does suraj look", "how does he look", "suraj look", "does he look like",
 ];
 const CV_KEYWORDS = ["resume", "cv", "download cv", "pdf", "download his", "give me his cv"];
-const PORTFOLIO_KEYWORDS = ["portfolio", "experience", "projects", "what is askjun", "about this site", "about askjun", "what are you", "who are you"];
+const PORTFOLIO_KEYWORDS = ["portfolio", "experience", "projects", "what is asksuraj", "about this site", "about asksuraj", "what are you", "who are you"];
 
-const CONTACT = "[boh.ze.jun@gmail.com](mailto:boh.ze.jun@gmail.com)";
-const RATE_LIMIT_MESSAGE = `I've reached the message limit for this hour. Please try again later, or reach Jun directly at ${CONTACT}.`;
-const NO_ANSWER_MESSAGE = `I couldn't put an answer together just now. Please try again, or reach Jun directly at ${CONTACT}.`;
+const CONTACT = "[surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com)";
+const RATE_LIMIT_MESSAGE = `I've reached the message limit for this hour. Please try again later, or reach Suraj directly at ${CONTACT}.`;
+const NO_ANSWER_MESSAGE = `I couldn't put an answer together just now. Please try again, or reach Suraj directly at ${CONTACT}.`;
 
 /** What should accompany the answer to this question, decided from the question itself. */
 function answerExtras(query: string): MessageExtras {
@@ -148,6 +148,10 @@ export function useChatEngine() {
           signal: abortController.signal,
         });
         const contentType = response.headers.get("content-type") || "";
+
+        if (response.status === 503) {
+          throw new Error("LLM service unavailable; falling back to local responses");
+        }
 
         // JSON: an instant answer, a refusal, a rate limit or an error. Always show something.
         if (contentType.includes("application/json")) {

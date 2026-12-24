@@ -4,93 +4,63 @@
  */
 
 const FOLLOW_UP_MAP: Record<string, string[]> = {
-  meta: [
-    "Tell me about Jev and dynamic LLM routing",
-    "Tell me about Cue travel booking workflows",
+  internship: [
+    "Tell me about BrokerCRM",
+    "What's his tech stack?",
     "✦ Career timeline",
   ],
-  manus: [
-    "Tell me about the AI game-dev and 3D vertical",
-    "Tell me about Jev and sub-agent orchestration",
-    "Can I see his resume?",
-  ],
-  ai: [
-    "Tell me about his work at Meta / Manus AI",
-    "What payment systems has he built?",
+  brokercrm: [
+    "Tell me about SpeechBloom AI",
+    "Tell me about his internship at Quickranks",
     "✦ Tech stack",
   ],
-  payment: [
-    "How did he handle 15M sign-ups in 48 hours?",
-    "What about his GDPR compliance work?",
+  speechbloom: [
+    "Tell me about BrokerCRM",
+    "What other AI/ML projects has he built?",
     "✦ Key metrics",
   ],
-  hoyo: [
-    "Tell me about the payment methods he integrated",
-    "What was his role at TikTok?",
-    "Has he won any awards?",
+  ai: [
+    "Tell me about SpeechBloom AI",
+    "Tell me about Fake News Detection and Plagiarism Detection",
+    "✦ Tech stack",
   ],
-  tiktok: [
-    "Tell me about his GDPR compliance work",
-    "What did he build at HoYoverse?",
-    "What awards has he won?",
-  ],
-  gdpr: [
-    "What payment systems has he built?",
-    "Tell me about his work at Meta/Manus",
-    "Why is he looking for new opportunities?",
-  ],
-  bank: [
-    "What's the genetic algorithm project about?",
-    "Tell me about his work at TikTok",
-    "What's his education background?",
+  projects: [
+    "Tell me about BrokerCRM",
+    "Tell me about SpeechBloom AI",
+    "What's his GitHub?",
   ],
   stack: [
-    "What's his experience with React?",
-    "Tell me about his AI agent work",
-    "What payment systems has he built?",
-  ],
-  looking: [
-    "What's his experience with AI?",
-    "Can I see his resume?",
-    "What's his biggest achievement?",
-  ],
-  salary: [
-    "What's his current role?",
-    "What tech stack does he use?",
-    "Can I see his resume?",
-  ],
-  challenge: [
-    "Tell me about his GDPR work at TikTok",
-    "How did he handle 15M sign-ups?",
-    "✦ Key metrics",
+    "Tell me about BrokerCRM",
+    "What's his experience with AI and ML?",
+    "What's his education background?",
   ],
   education: [
-    "What certifications does he have?",
-    "Tell me about his work experience",
-    "✦ Education",
+    "Tell me about his internship at Quickranks",
+    "What projects has he built?",
+    "✦ Tech stack",
   ],
-  awards: [
-    "Tell me about his innovation projects",
-    "What's his experience at Meta?",
-    "What does he look like?",
+  looking: [
+    "What's his experience with AI and ML?",
+    "Tell me about his featured projects",
+    "How can I contact Suraj?",
   ],
-  handsome: [
-    "Okay but what's his tech stack?",
-    "Tell me about his actual work at Meta",
-    "What's his biggest achievement?",
+  contact: [
+    "Tell me about his featured projects",
+    "What's his tech stack?",
+    "✦ Career timeline",
   ],
   hello: [
-    "What's his experience with AI?",
-    "Tell me about the payment systems he built",
-    "What tech stack does he use?",
+    "What's his internship experience?",
+    "Tell me about BrokerCRM and SpeechBloom AI",
+    "What's his tech stack?",
   ],
 };
 
 // Default follow-ups if no specific match
 const DEFAULT_FOLLOW_UPS = [
-  "What's his experience with AI agents?",
+  "What's his experience with AI and ML?",
   "✦ Career timeline",
-  "✦ Key metrics",
+  "✦ Tech stack",
 ];
 
 export function getFollowUps(lastQuery: string): string[] {
@@ -108,22 +78,15 @@ export function getFollowUps(lastQuery: string): string[] {
   return DEFAULT_FOLLOW_UPS;
 }
 
-// Reuse keyword mapping from chatEngine for consistency
 const KEYWORD_TO_TOPIC: Record<string, string[]> = {
-  meta: ["meta", "facebook", "faang"],
-  manus: ["manus", "cue", "jev", "3d", "rigging", "agent platform", "ai platform"],
-  ai: ["ai", "artificial intelligence", "machine learning", "agent", "llm", "routing", "sub-agent", "orchestration"],
-  payment: ["payment", "transaction", "cashier", "fintech"],
-  hoyo: ["hoyo", "hoyoverse", "mihoyo", "genshin", "honkai"],
-  tiktok: ["tiktok", "bytedance"],
-  gdpr: ["gdpr", "compliance", "data residency", "privacy"],
-  bank: ["bank", "dbs", "finance", "banking", "innovation", "pitchbook", "supersolver"],
-  stack: ["stack", "tech", "technology", "tools", "framework", "skill"],
-  looking: ["looking", "opportunity", "new role", "why leave", "available", "hire", "forward deployed"],
-  salary: ["salary", "compensation", "comp", "tc", "package"],
-  challenge: ["challenge", "difficult", "hardest", "biggest", "achievement"],
-  education: ["education", "university", "degree", "school"],
-  awards: ["award", "recognition", "rockstar"],
-  handsome: ["handsome", "attractive", "cute", "gorgeous", "appearance"],
+  internship: ["quickranks", "intern", "internship", "noida", "crm"],
+  brokercrm: ["brokercrm", "real estate", "brokerage", "next.js", "prisma", "neon"],
+  speechbloom: ["speechbloom", "speech", "whisper", "therapy", "hindi"],
+  ai: ["ai", "ml", "machine learning", "nlp", "generative", "langchain", "rag", "fake news", "plagiarism", "sustainability"],
+  projects: ["project", "built", "portfolio"],
+  stack: ["stack", "tech", "technology", "tools", "framework", "skill", "language"],
+  education: ["education", "university", "degree", "gla", "mathura", "b.tech"],
+  looking: ["looking", "opportunity", "role", "career", "interest", "hire", "goal"],
+  contact: ["contact", "email", "github", "reach", "connect"],
   hello: ["hello", "hi", "hey", "help"],
 };

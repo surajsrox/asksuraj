@@ -1,27 +1,29 @@
 ---
 id: projects-apps
-title: App & Web Projects
-keywords: [trident, swipe, mijun, housewarmer, project, side project, app, macos, android, kotlin, swift, ecommerce, tea]
-priority: medium
-tokens: 400
-content_hash: "a3b4c5d7"
-version: 1
+keywords: [projects, brokercrm, speechbloom, plagiarism, sustainability, fake news, nlp, whisper, streamlit]
+priority: high
+tokens: 450
 ---
+# Featured Projects
 
-## Personal Projects & Side Ventures
+1. **BrokerCRM** (Full-Stack Web Development)
+   - Real estate brokerage CRM and administrative dashboard for lead management and brokerage workflows.
+   - Tech Stack: Next.js, React 19, TypeScript, Tailwind CSS, PostgreSQL, Prisma, Neon, n8n.
+   - GitHub: https://github.com/surajsrox/realstateAdminDashboardwork
+   - Live Demo: https://realstate-admin-dashboardwork.vercel.app
 
-### Swipe
-An image aggregation pinboard web app — save, organize, and discover visual inspiration. Built with TypeScript, React, and Node.js. Full-stack application with user accounts, image uploads, and board organization.
+2. **SpeechBloom AI** (Artificial Intelligence | Speech Technology)
+   - AI-powered multilingual speech therapy assistant supporting English and Hindi speech recognition and pronunciation practice.
+   - Tech Stack: Python, Django, faster-whisper, Whisper, Supabase.
 
-### Trident (macOS) + Trident Mobile (Android)
-Trident is a Swiss Army Knife macOS menu bar productivity app built with Swift 6, SwiftUI, and AppKit. Features floating panels for clipboard management, translation, quick notes, and productivity tools. Trident Mobile is the Kotlin-based Android companion app with cloud sync via a personal Supabase database. Demonstrates cross-platform native development skills (Swift + Kotlin) and cloud architecture.
+3. **Plagiarism Detection** (AI | NLP | Text Analysis)
+   - Software project focused on detecting plagiarism and identifying similarities between textual content.
+   - GitHub: https://github.com/surajsrox/plagiarism
 
-### Mijun (Live: mijun.co)
-Cinematic tea & preserved flower e-commerce platform (TypeScript + React).
+4. **AI Fashion Sustainability Predictor** (AI | Machine Learning | Sustainability)
+   - AI-powered project focused on fashion sustainability prediction using machine learning.
+   - GitHub: https://github.com/surajsrox/ai-fashion-sustainability-predictor
 
-### Housewarmer (Live: mijun-housewarming.manus.space)
-Scroll-animated housewarming invitation with parallax effects and RSVP (TypeScript + React + GSAP).
-
-### Other
-- **IsleProject** — NFT island community project (Web3)
-- **Polygen** — Procedurally generated low-poly asset collection
+5. **Fake News Detection Using NLP** (Machine Learning | NLP)
+   - Machine learning application classifying news content as fake or genuine using NLP techniques.
+   - Tech Stack: Python, Pandas, Scikit-learn, NLTK, TF-IDF, Logistic Regression, Streamlit.

@@ -1,14 +1,14 @@
 ---
 id: skills
-title: Technical Skills
-keywords: [skills, tech, stack, languages, frameworks, tools, react, typescript, javascript, python, node, django, golang, go, java, spring, kafka, sql, vue, docker, ci/cd, ios, android, mobile, llm, agent, runtime, jev, routing, sub-agent, orchestration, 3d, rigging, animation, forward deployed, fde, prototyping, gdpr, payment]
-priority: medium
-tokens: 300
-content_hash: "c9d0e1f3"
-version: 2
+keywords: [skills, tech stack, technologies, python, java, javascript, typescript, react, next.js, django, node, ai, ml, nlp, langchain, rag, postgresql]
+priority: high
+tokens: 250
 ---
+# Technical Skills
 
-## Technical Skills
-- **AI & LLM Agent Systems:** LLM Agent Runtimes, Coordinator & Sub-Agent Orchestration, Prompt Intent Classification (Jev), Dynamic LLM Routing, Latency/Quality/Token Tradeoffs, Streaming Human-AI Interfaces, AI Booking Bots, AI 3D Generation, Rigging & Animation
-- **Full-Stack & Production Engineering:** TypeScript, JavaScript, Python, React, Vue.js, Node.js, Django, Go (Golang), Java (Spring Boot), SQL, REST APIs, Kafka, Web & Mobile (iOS/Android), Docker, Git, CI/CD, Payment/Auth & GDPR Systems
-- **Forward Deployed Engineering:** Stakeholder Embedding & Pain-Point Discovery, External Partner Scoping & Integration, 0-to-1 Ownership, Rapid Prototyping, Product & UI/UX Design, Production Rollout, Technical Speaking
+- **Programming:** Python, Java, JavaScript, TypeScript, SQL
+- **Frontend:** React.js / React 19, Next.js, HTML5, CSS3, Tailwind CSS
+- **Backend:** Django, Node.js, Express.js, REST APIs
+- **AI & Machine Learning:** Machine Learning, NLP, Generative AI, LangChain, RAG, Embeddings, Whisper / faster-whisper, Scikit-learn, TF-IDF, NLTK
+- **Databases:** PostgreSQL, Supabase, Neon, Prisma
+- **Developer Tools:** Git, GitHub, VS Code, Streamlit, n8n

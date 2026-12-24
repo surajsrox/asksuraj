@@ -1,13 +1,5 @@
 /*
- * Projects shown on the Portfolio page: featured work, game dev and side projects.
- *
- * Only links that work for a visitor are listed. `demoUrl` is a live site;
- * `repoUrl` is a public repository. A project with neither is shown without a link.
- * Checked 20 Nov 2026. Links left out because they returned 404 to visitors:
- *   demos:  swipe.manus.space, teapets.mircovm.com, teapets-3d.mircovm.com, aegis-td.manus.space
- *   private repositories: swipe, trident, trident-mobile, mijun, housewarmer,
- *                         IsleProjectNFT, booking-bot, polygen (all github.com/junnyboi/…)
- * To bring one back, add its demoUrl or repoUrl here once it is reachable.
+ * Projects shown on the Portfolio page for Suraj Kumar Singh.
  */
 
 interface ProjectLinks {
@@ -35,72 +27,51 @@ export interface LinkedProject extends ProjectLinks {
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
-    title: "askJun AI Portfolio",
-    description: "This site — chat-first AI portfolio",
-    tags: ["AI", "Web"],
-    tech: ["React", "TypeScript", "RAG"],
-    image: "/thumbnails/askjun.webp",
-    demoUrl: "https://askjun.org",
-    repoUrl: "https://github.com/junnyboi/askjun",
+    title: "BrokerCRM",
+    description:
+      "A real estate brokerage CRM and administrative dashboard built to manage brokerage workflows, lead management, and provide a centralized management interface.",
+    tags: ["Full-Stack", "Web"],
+    tech: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Neon", "n8n"],
+    image: "",
+    demoUrl: "https://realstate-admin-dashboardwork.vercel.app",
+    repoUrl: "https://github.com/surajsrox/realstateAdminDashboardwork",
   },
   {
-    title: "Swipe",
-    description: "Image aggregation pinboard — save, organize, and discover visual inspiration",
-    tags: ["Web", "Creative"],
-    tech: ["TypeScript", "React", "Node.js"],
-    image: "/thumbnails/swipe.webp",
-    isPrivate: true,
+    title: "SpeechBloom AI",
+    description:
+      "An AI-powered multilingual speech therapy assistant designed to support English and Hindi speech recognition and pronunciation practice.",
+    tags: ["AI", "Speech"],
+    tech: ["Python", "Django", "faster-whisper", "Whisper", "Supabase"],
+    image: "",
   },
   {
-    title: "Trident",
-    description: "Swiss Army Knife for macOS productivity — menu bar app with floating panels",
-    tags: ["Productivity", "Swift"],
-    tech: ["Swift", "macOS", "AppKit"],
-    image: "/thumbnails/trident.webp",
-    isPrivate: true,
+    title: "Plagiarism Detection",
+    description:
+      "A software project focused on detecting plagiarism and identifying similarities between textual content using NLP and text analysis.",
+    tags: ["AI", "NLP"],
+    tech: ["Python", "NLP", "Text Analysis"],
+    image: "",
+    repoUrl: "https://github.com/surajsrox/plagiarism",
   },
   {
-    title: "Trident Mobile",
-    description: "Android companion app for Trident with cloud sync via Supabase",
-    tags: ["Mobile", "Kotlin"],
-    tech: ["Kotlin", "Android", "Supabase"],
-    image: "/thumbnails/trident-mobile.webp",
-    isPrivate: true,
+    title: "AI Fashion Sustainability Predictor",
+    description:
+      "An AI-powered project focused on fashion sustainability prediction and exploring how machine learning can support more sustainable fashion decisions.",
+    tags: ["AI", "ML"],
+    tech: ["Python", "Machine Learning"],
+    image: "",
+    repoUrl: "https://github.com/surajsrox/ai-fashion-sustainability-predictor",
   },
   {
-    title: "Mijun",
-    description: "Cinematic tea & preserved flower e-commerce platform",
-    tags: ["E-commerce", "Creative"],
-    tech: ["TypeScript", "React"],
-    image: "/thumbnails/mijun.webp",
-    demoUrl: "https://mijun.co",
-    isPrivate: true,
-  },
-  {
-    title: "Housewarmer",
-    description: "Scroll-animated housewarming invitation with parallax effects and RSVP",
-    tags: ["Creative", "Web"],
-    tech: ["TypeScript", "React", "GSAP"],
-    image: "/thumbnails/housewarmer.webp",
-    demoUrl: "https://mijun-housewarming.manus.space/",
-    isPrivate: true,
+    title: "Fake News Detection Using NLP",
+    description:
+      "A machine learning application that classifies news content as fake or genuine using natural language processing techniques.",
+    tags: ["ML", "NLP"],
+    tech: ["Python", "Pandas", "Scikit-learn", "NLTK", "TF-IDF", "Logistic Regression", "Streamlit"],
+    image: "",
   },
 ];
 
-export const GAME_PROJECTS: LinkedProject[] = [
-  { title: "TeaPets (2D)", description: "2D pixel-art bullet hell roguelike", tags: ["PixiJS", "TypeScript"] },
-  { title: "TeaPets 3D", description: "Browser-based 3D roguelike with a cute slime", tags: ["Three.js", "TypeScript"] },
-  { title: "Deep in Abyss", description: "Dive deep into the abyss in this browser adventure", tags: ["Web", "Adventure"], demoUrl: "https://deep-in-abyss.manus.space/" },
-  { title: "Deepforge", description: "Forge your destiny in this browser-based RPG", tags: ["Web", "RPG"], demoUrl: "https://deepforge.manus.space/" },
-  { title: "Throne of Beasts", description: "Fantasy strategy game with beast companions", tags: ["Web", "Strategy"], demoUrl: "https://throne-of-beasts.manus.space/" },
-  { title: "Aegis TD", description: "Tower defense game with elemental mechanics", tags: ["Web", "Tower Defense"] },
-  { title: "Pitmaster", description: "BBQ management idle tycoon game", tags: ["Web", "Idle"], demoUrl: "https://pitmaster.manus.space/" },
-  { title: "Gobbo", description: "Unity 2D game — a couple's passion project", tags: ["Unity", "C#"], repoUrl: "https://github.com/junnyboi/Gobbo-2D" },
-];
+export const GAME_PROJECTS: LinkedProject[] = [];
 
-export const SIDE_PROJECTS: LinkedProject[] = [
-  { title: "IsleProject", description: "NFT island community project", tags: ["Web3", "Creative"], isPrivate: true },
-  { title: "Booking Bot", description: "Automated booking system", tags: ["Automation"], isPrivate: true },
-  { title: "Polygen", description: "Procedurally generated low poly asset collection", tags: ["Creative", "3D"], isPrivate: true },
-  { title: "Finance Tracker", description: "Ionic + React mobile finance app", tags: ["Mobile"], repoUrl: "https://github.com/junnyboi/tony-stocks" },
-];
+export const SIDE_PROJECTS: LinkedProject[] = [];

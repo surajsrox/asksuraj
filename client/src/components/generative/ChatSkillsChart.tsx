@@ -8,9 +8,9 @@ import { SKILLS } from "@/data/portfolio";
 import { CollapsibleCard } from "./CollapsibleCard";
 
 const CATEGORY_LABELS: Record<string, string> = {
-  ai: "AI & LLM Agent Systems",
-  fullstack: "Full-Stack & Production Engineering",
-  fde: "Forward Deployed Engineering",
+  ai: "AI & Machine Learning",
+  fullstack: "Full-Stack, Backend & Databases",
+  fde: "Developer Tools & Workflow",
 };
 
 const CATEGORY_DOT_CLASSES: Record<string, string> = {

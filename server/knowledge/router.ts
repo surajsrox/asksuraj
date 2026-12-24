@@ -101,10 +101,10 @@ export interface RetrievalResult {
 }
 
 const KNOWLEDGE_UNAVAILABLE_RESPONSE =
-  "I can't look that up right now. Please reach Jun directly at [boh.ze.jun@gmail.com](mailto:boh.ze.jun@gmail.com) or on [LinkedIn](https://linkedin.com/in/junboh).";
+  "I can't look that up right now. Please reach Suraj directly at [surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com) or on [GitHub](https://github.com/surajsrox).";
 
 /**
- * The system prompt carries askJun's identity and guardrails. Without it the model
+ * The system prompt carries askSuraj's identity and guardrails. Without it the model
  * would answer as a general assistant, so the question is not sent to the model at all.
  */
 export function semanticResult(context: string, prompt: string): RetrievalResult {

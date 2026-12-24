@@ -31,11 +31,11 @@ const SECTIONS = [
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
-  { id: "gamedev", label: "Game Dev" },
-  { id: "side-projects", label: "Side Projects" },
+  ...(GAME_PROJECTS.length > 0 ? [{ id: "gamedev", label: "Game Dev" }] : []),
+  ...(SIDE_PROJECTS.length > 0 ? [{ id: "side-projects", label: "Side Projects" }] : []),
   { id: "education", label: "Education" },
-  { id: "awards", label: "Awards" },
-  { id: "speaking", label: "Speaking" },
+  ...(AWARDS.length > 0 ? [{ id: "awards", label: "Awards" }] : []),
+  ...(TALKS.length > 0 ? [{ id: "speaking", label: "Speaking" }] : []),
   { id: "contact", label: "Contact" },
 ];
 
@@ -43,9 +43,9 @@ const SECTIONS = [
 const INITIALLY_CLOSED = ["gamedev", "side-projects"];
 
 const SKILL_GROUPS = [
-  { category: "ai", label: "AI & LLM Agent Systems" },
-  { category: "fullstack", label: "Full-Stack & Production Engineering" },
-  { category: "fde", label: "Forward Deployed Engineering" },
+  { category: "ai", label: "AI & Machine Learning" },
+  { category: "fullstack", label: "Full-Stack, Backend & Databases" },
+  { category: "fde", label: "Developer Tools & Workflow" },
 ];
 
 const CONTACT_LINK_CLASSES =
@@ -64,7 +64,7 @@ export default function Portfolio() {
 
   // A closed section that the reader asked to jump to; scrolled to once it has opened
   const pendingJumpRef = useRef<string | null>(null);
-  usePageTitle("Portfolio — askJun");
+  usePageTitle("Portfolio — askSuraj");
 
   const toggleSection = (id: string) => {
     pendingJumpRef.current = null;
@@ -247,21 +247,25 @@ export default function Portfolio() {
               </div>
             </PortfolioSection>
 
-            <PortfolioSection id="gamedev" title="Game Dev" isOpen={openSections.gamedev} onToggle={() => toggleSection("gamedev")} onOpened={handleSectionOpened}>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {GAME_PROJECTS.map((project) => (
-                  <LinkedProjectCard key={project.title} project={project} />
-                ))}
-              </div>
-            </PortfolioSection>
+            {GAME_PROJECTS.length > 0 && (
+              <PortfolioSection id="gamedev" title="Game Dev" isOpen={openSections.gamedev} onToggle={() => toggleSection("gamedev")} onOpened={handleSectionOpened}>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {GAME_PROJECTS.map((project) => (
+                    <LinkedProjectCard key={project.title} project={project} />
+                  ))}
+                </div>
+              </PortfolioSection>
+            )}
 
-            <PortfolioSection id="side-projects" title="Side Projects" isOpen={openSections["side-projects"]} onToggle={() => toggleSection("side-projects")} onOpened={handleSectionOpened}>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {SIDE_PROJECTS.map((project) => (
-                  <LinkedProjectCard key={project.title} project={project} />
-                ))}
-              </div>
-            </PortfolioSection>
+            {SIDE_PROJECTS.length > 0 && (
+              <PortfolioSection id="side-projects" title="Side Projects" isOpen={openSections["side-projects"]} onToggle={() => toggleSection("side-projects")} onOpened={handleSectionOpened}>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {SIDE_PROJECTS.map((project) => (
+                    <LinkedProjectCard key={project.title} project={project} />
+                  ))}
+                </div>
+              </PortfolioSection>
+            )}
 
             <PortfolioSection id="education" title="Education" isOpen={openSections.education} onToggle={() => toggleSection("education")} onOpened={handleSectionOpened}>
               {EDUCATION.map((edu) => (
@@ -275,31 +279,35 @@ export default function Portfolio() {
               ))}
             </PortfolioSection>
 
-            <PortfolioSection id="awards" title="Awards & Recognition" isOpen={openSections.awards} onToggle={() => toggleSection("awards")} onOpened={handleSectionOpened}>
-              {AWARDS.map((award) => (
-                <div key={award.title} className={ENTRY_CLASSES}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3 className="scaled-heading font-semibold text-foreground">{award.title}</h3>
-                    <span className="scaled-xs whitespace-nowrap font-mono text-muted-foreground">{award.year}</span>
+            {AWARDS.length > 0 && (
+              <PortfolioSection id="awards" title="Awards & Recognition" isOpen={openSections.awards} onToggle={() => toggleSection("awards")} onOpened={handleSectionOpened}>
+                {AWARDS.map((award) => (
+                  <div key={award.title} className={ENTRY_CLASSES}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="scaled-heading font-semibold text-foreground">{award.title}</h3>
+                      <span className="scaled-xs whitespace-nowrap font-mono text-muted-foreground">{award.year}</span>
+                    </div>
+                    <p className="scaled-sm mt-0.5 text-muted-foreground">{award.org}</p>
+                    <p className="scaled-body mt-2 text-foreground">{award.description}</p>
                   </div>
-                  <p className="scaled-sm mt-0.5 text-muted-foreground">{award.org}</p>
-                  <p className="scaled-body mt-2 text-foreground">{award.description}</p>
-                </div>
-              ))}
-            </PortfolioSection>
+                ))}
+              </PortfolioSection>
+            )}
 
-            <PortfolioSection id="speaking" title="Speaking" isOpen={openSections.speaking} onToggle={() => toggleSection("speaking")} onOpened={handleSectionOpened}>
-              {TALKS.map((talk) => (
-                <div key={talk.title} className={ENTRY_CLASSES}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h3 className="scaled-heading font-semibold text-foreground">{talk.title}</h3>
-                    <span className="scaled-xs whitespace-nowrap font-mono text-muted-foreground">{talk.year}</span>
+            {TALKS.length > 0 && (
+              <PortfolioSection id="speaking" title="Speaking" isOpen={openSections.speaking} onToggle={() => toggleSection("speaking")} onOpened={handleSectionOpened}>
+                {TALKS.map((talk) => (
+                  <div key={talk.title} className={ENTRY_CLASSES}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="scaled-heading font-semibold text-foreground">{talk.title}</h3>
+                      <span className="scaled-xs whitespace-nowrap font-mono text-muted-foreground">{talk.year}</span>
+                    </div>
+                    <p className="scaled-sm mt-0.5 text-muted-foreground">{talk.venue}</p>
+                    <p className="scaled-body mt-2 text-foreground">{talk.description}</p>
                   </div>
-                  <p className="scaled-sm mt-0.5 text-muted-foreground">{talk.venue}</p>
-                  <p className="scaled-body mt-2 text-foreground">{talk.description}</p>
-                </div>
-              ))}
-            </PortfolioSection>
+                ))}
+              </PortfolioSection>
+            )}
 
             <PortfolioSection id="contact" title="Contact" isOpen={openSections.contact} onToggle={() => toggleSection("contact")} onOpened={handleSectionOpened}>
               <div className="flex flex-wrap gap-2">
@@ -307,21 +315,15 @@ export default function Portfolio() {
                   <Mail size={15} aria-hidden />
                   {PROFILE.email}
                 </a>
-                <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={CONTACT_LINK_CLASSES}>
-                  <Linkedin size={15} aria-hidden />
-                  LinkedIn
-                </a>
+                {PROFILE.linkedin && (
+                  <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className={CONTACT_LINK_CLASSES}>
+                    <Linkedin size={15} aria-hidden />
+                    LinkedIn
+                  </a>
+                )}
                 <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className={CONTACT_LINK_CLASSES}>
                   <Github size={15} aria-hidden />
                   GitHub
-                </a>
-                <a href="tel:+6582335937" className={CONTACT_LINK_CLASSES}>
-                  <Phone size={15} aria-hidden />
-                  +65 8233 5937
-                </a>
-                <a href="https://wa.me/6582335937" target="_blank" rel="noopener noreferrer" className={CONTACT_LINK_CLASSES}>
-                  <MessageCircle size={15} aria-hidden />
-                  WhatsApp
                 </a>
               </div>
             </PortfolioSection>
