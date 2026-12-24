@@ -8,7 +8,7 @@ import { useState, useEffect, useCallback } from "react";
 
 export type FontScale = "default" | "large" | "xlarge";
 
-const SCALE_KEY = "askjun_font_scale";
+const SCALE_KEY = "asksuraj_font_scale";
 
 export function useFontScale() {
   const [scale, setScale] = useState<FontScale>(() => {

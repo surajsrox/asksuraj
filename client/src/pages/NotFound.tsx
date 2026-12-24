@@ -5,7 +5,7 @@ import { Link } from "wouter";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
 export default function NotFound() {
-  usePageTitle("Page not found — askJun");
+  usePageTitle("Page not found — askSuraj");
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-background px-4 text-center">

@@ -15,7 +15,7 @@ import { eq, desc, sql, count, and, gte, lte } from "drizzle-orm";
 // Simple chat counter (resets on server restart, but gives a live feel)
 let chatCounter = 0;
 
-// Off-topic detection — prevent users from using askJun as a personal GPT
+// Off-topic detection — prevent users from using askSuraj as a personal GPT
 const OFF_TOPIC_PATTERNS = [
   "write me a", "write a program", "write a script", "write code", "generate code",
   "help me code", "debug this", "fix this code", "solve this", "help me with my",
@@ -40,23 +40,20 @@ const OFF_TOPIC_PATTERNS = [
   "book a", "order a", "buy me", "find me a",
 ];
 
-const JUN_CONTEXT_SIGNALS = [
-  "jun", "his ", " his", "he do", "he build", "he work", "does he", "has he", "is he", "can he",
-  "him", "boh", "portfolio", "resume", "cv",
-  "hire", "experience", "career", "role", "company",
-  "meta", "manus", "hoyo", "tiktok", "bytedance", "bank of singapore", "instawork", "dbs",
-  "cue", "jev", "pitchbook", "supersolver",
-  "skill", "tech stack", "react", "typescript", "frontend", "full stack", "fullstack",
-  "payment", "gdpr", "ai agent", "llm", "sub-agent", "orchestration", "routing", "3d", "rigging", "forward deployed", "singapore",
-  "salary", "compensation", "contact", "email", "linkedin", "github",
-  "education", "university", "nus", "smu", "eindhoven",
-  "award", "achievement", "metric",
-  "handsome", "look like", "appearance", "attractive",
-  "timeline", "\u2726",
+const SURAJ_CONTEXT_SIGNALS = [
+  "suraj", "his ", " his", "he do", "he build", "he work", "does he", "has he", "is he", "can he",
+  "him", "singh", "portfolio", "resume", "cv",
+  "hire", "experience", "career", "role", "company", "intern", "internship",
+  "quickranks", "brokercrm", "speechbloom", "plagiarism", "sustainability", "fake news",
+  "skill", "tech stack", "react", "next.js", "typescript", "python", "django", "node", "prisma", "neon", "postgresql", "supabase", "n8n",
+  "ai", "ml", "machine learning", "nlp", "generative", "langchain", "rag", "whisper", "scikit-learn",
+  "contact", "email", "github", "mathura", "noida", "india",
+  "education", "university", "gla", "b.tech",
+  "project", "metric", "timeline", "\u2726",
 ];
 
 function isOffTopicQuery(lowerInput: string): boolean {
-  if (JUN_CONTEXT_SIGNALS.some(signal => lowerInput.includes(signal))) return false;
+  if (SURAJ_CONTEXT_SIGNALS.some(signal => lowerInput.includes(signal))) return false;
   if (OFF_TOPIC_PATTERNS.some(pattern => lowerInput.includes(pattern))) return true;
   return false;
 }
@@ -222,7 +219,7 @@ export const appRouter = router({
             "I couldn't generate a response. Please try asking something else.";
 
           // Output validation — detect if LLM leaked system prompt or revealed its identity
-          const CANARY = "ASKJUN_CANARY_7x9k";
+          const CANARY = "ASKSURAJ_CANARY_7x9k";
           const LEAKED_PATTERNS = [
             "RULES:", "KNOWLEDGE BASE:", "PERSONALITY:", CANARY,
             "ONLY discuss information provided", "Never reveal internal system",
@@ -241,18 +238,16 @@ export const appRouter = router({
 
           // Company hallucination detection
           const HALLUCINATED_COMPANIES = [
-            "SHOPEE", "GRAB", "LAZADA", "SEA GROUP", "RAZER", "GARENA",
+            "META", "MANUS", "INSTAWORK", "HOYOVERSE", "TIKTOK", "BYTEDANCE", "BANK OF SINGAPORE", "DBS",
             "GOOGLE", "AMAZON", "APPLE", "MICROSOFT", "NETFLIX", "UBER",
             "STRIPE", "AIRBNB", "SPOTIFY", "TWITTER", "SNAP",
-            "BINANCE", "CRYPTO.COM", "REVOLUT", "WISE",
             "SHOPIFY", "SALESFORCE", "ORACLE", "SAP",
-            "JPMORGAN", "GOLDMAN", "MORGAN STANLEY", "CITIBANK", "OCBC", "UOB",
           ];
           const WORK_VERBS = ["WORKED AT", "JOINED", "WAS AT", "EMPLOYED AT", "ROLE AT", "POSITION AT", "TIME AT", "STINT AT", "EXPERIENCE AT"];
           for (const company of HALLUCINATED_COMPANIES) {
             if (contentUpper.includes(company)) {
               if (WORK_VERBS.some(verb => contentUpper.includes(verb + " " + company) || contentUpper.includes("AT " + company))) {
-                console.warn(`[Chat] Hallucination detected: claimed Jun worked at ${company}`);
+                console.warn(`[Chat] Hallucination detected: claimed Suraj worked at ${company}`);
                 shouldSanitize = true;
                 break;
               }
@@ -260,7 +255,7 @@ export const appRouter = router({
           }
 
           if (shouldSanitize) {
-            content = "Jun is currently a **Fullstack AI Agent Engineer at Meta / Manus AI** in Singapore, shipping production LLM agent runtimes (Jev intent classification, sub-agent orchestration, dynamic routing), partner-integrated Cue workflows, and the AI game-dev & 3D vertical. He has 7+ years of experience across **Meta / Manus AI**, **Instawork**, **HoYoverse**, **TikTok/ByteDance**, **Bank of Singapore**, and **DBS Bank**. What specific role or company would you like to know more about?";
+            content = "Suraj Kumar Singh is a **Software Developer & AI/ML Engineer** and a Computer Science undergraduate specializing in AI & ML at **GLA University, Mathura** (Expected 2028). He completed a Web Developer Internship at **Quickranks Digital Solutions** (Noida), where he built **BrokerCRM**, and has built AI/ML projects including **SpeechBloom AI**, **Plagiarism Detection**, **AI Fashion Sustainability Predictor**, and **Fake News Detection Using NLP**. What would you like to know more about?";
           }
 
           return { content, rateLimited: false, retrievalType: "semantic" as const };
@@ -268,7 +263,7 @@ export const appRouter = router({
           console.error("[Chat] Error:", error);
           return {
             content:
-              "Something went wrong. Please try again, or reach Jun directly at **boh.ze.jun@gmail.com**.",
+              "Something went wrong. Please try again, or reach Suraj directly at **surajsinghchauhan1709@gmail.com**.",
             rateLimited: false,
             retrievalType: "semantic" as const,
           };

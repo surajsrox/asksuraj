@@ -162,7 +162,7 @@ export default function Portfolio() {
         </div>
         <div className="flex shrink-0 items-center gap-2 sm:gap-4">
           <Link href="/" className="hidden font-mono text-[13px] text-foreground underline-offset-4 hover:underline sm:inline">
-            Chat with askJun
+            Chat with askSuraj
           </Link>
           <DownloadCVLink variant="outline" className="hidden sm:inline-flex" />
           <FontScaleToggle />

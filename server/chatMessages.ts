@@ -3,7 +3,7 @@
  *
  * Only user and assistant turns with text are accepted. Anything else is
  * rejected, in particular a caller-supplied "system" turn, which would
- * otherwise sit beside askJun's own instructions.
+ * otherwise sit beside askSuraj's own instructions.
  */
 
 export interface ChatTurn {

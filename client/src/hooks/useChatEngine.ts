@@ -292,7 +292,7 @@ export function useChatEngine() {
   const handleShare = useCallback(() => {
     const transcript = messages
       .filter(m => m.content.trim())
-      .map(m => `${m.role === "user" ? "You" : "askJun"}: ${m.content}`)
+      .map(m => `${m.role === "user" ? "You" : "askSuraj"}: ${m.content}`)
       .join("\n\n");
     copyText(transcript);
     analytics.shareConversation();

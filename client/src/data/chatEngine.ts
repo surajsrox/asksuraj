@@ -145,10 +145,12 @@ export function shouldSimulateToolUse(query: string): boolean {
 
 export function getToolUseResponse(): ChatResponse {
   return {
-    text: `You can request Suraj's latest CV directly at **[surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com)** or explore his full background on the **Portfolio** page.`,
+    text: `Here's Suraj's latest CV. You can download the PDF directly with the **Download CV** button below.
+
+For any opportunities or questions, reach out at **[surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com)**.`,
     toolUse: {
-      action: "Checking CV availability...",
-      status: "Contact details ready",
+      action: "Retrieving document...",
+      status: "Resume loaded successfully",
     },
   };
 }

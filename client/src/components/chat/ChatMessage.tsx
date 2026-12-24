@@ -1,6 +1,6 @@
 /**
  * ChatMessage — one turn of the conversation.
- * User turns are a bubble on the right. askJun's answers are plain reading text
+ * User turns are a bubble on the right. askSuraj's answers are plain reading text
  * with any answer cards under them and one row of labelled actions.
  */
 import { useEffect, useRef, useState } from "react";

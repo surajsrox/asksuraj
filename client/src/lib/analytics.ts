@@ -5,10 +5,10 @@
 
 // Generate a session ID for this browser session
 const SESSION_ID = (() => {
-  let id = sessionStorage.getItem("askjun_session");
+  let id = sessionStorage.getItem("asksuraj_session");
   if (!id) {
     id = Math.random().toString(36).slice(2) + Date.now().toString(36);
-    sessionStorage.setItem("askjun_session", id);
+    sessionStorage.setItem("asksuraj_session", id);
   }
   return id;
 })();

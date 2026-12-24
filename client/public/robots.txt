@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://askjun.org/sitemap.xml
+Sitemap: https://asksuraj/sitemap.xml

@@ -1,6 +1,6 @@
 /*
  * ============================================================================
- * askJun Home — Split Dossier (Direction B)
+ * askSuraj Home — Split Dossier (Direction B)
  * Left (1024px and up): a permanent dossier with proof and the CV button.
  * Right: the chat. Below 1024px the dossier folds into the chat's first screen.
  * This file owns layout, scrolling and keyboard shortcuts; chat state lives in

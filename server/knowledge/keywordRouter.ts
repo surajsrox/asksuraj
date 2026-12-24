@@ -30,7 +30,7 @@ const TOOL_MAP: Array<{ keywords: string[]; match: StructuredMatch }> = [
     keywords: ["resume", "cv", "download cv", "pdf", "download his"],
     match: {
       category: "resume",
-      response: "You can request Suraj's latest CV directly at [surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com), or browse his full experience, skills, and projects on the **Portfolio** page.",
+      response: "You can download Suraj's CV with the **Download CV** button below. It covers his internship at Quickranks Digital Solutions, his AI/ML & full-stack projects, technical skills, and B.Tech CSE (AI & ML) at GLA University.",
     },
   },
   {

@@ -15,7 +15,7 @@ let _adminPassword = "";
 export function getAdminPassword() { return _adminPassword; }
 
 export default function Admin() {
-  usePageTitle("Admin — askJun");
+  usePageTitle("Admin — askSuraj");
   const [password, setPassword] = useState("");
   const [authenticated, setAuthenticated] = useState(false);
   const [error, setError] = useState("");
@@ -46,7 +46,7 @@ export default function Admin() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="w-full max-w-sm px-6">
-          <h1 className="text-lg font-bold text-foreground mb-1 font-mono">askJun Admin</h1>
+          <h1 className="text-lg font-bold text-foreground mb-1 font-mono">askSuraj Admin</h1>
           <p className="text-xs text-muted-foreground mb-6">Enter password to access the dashboard.</p>
           <div className="space-y-3">
             <input

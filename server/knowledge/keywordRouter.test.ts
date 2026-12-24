@@ -20,7 +20,7 @@ describe("keywordRouter", () => {
     const result = keywordRoute("Can I download his resume?");
     expect(result).not.toBeNull();
     expect(result!.category).toBe("resume");
-    expect(result!.response).toContain("surajsinghchauhan1709@gmail.com");
+    expect(result!.response).toContain("Download CV");
   });
 
   it("returns null for ambiguous/semantic queries", () => {
