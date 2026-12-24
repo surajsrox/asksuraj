@@ -38,7 +38,7 @@ export const PROFILE = {
     "I'm Suraj Kumar Singh, a Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning at GLA University, Mathura. I'm a Software Developer and AI/ML enthusiast with hands-on internship experience in web development and experience building full-stack applications, AI-powered products, and machine learning solutions. I enjoy working across the software development lifecycle, from designing interfaces and developing backend systems to integrating APIs, databases, and intelligent AI capabilities. My goal is to build scalable, impactful software products that solve real-world problems.",
   location: "Mathura, Uttar Pradesh, India",
   email: "surajsinghchauhan1709@gmail.com",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/suraj-singh-a16172382/",
   github: "https://github.com/surajsrox",
 };
 

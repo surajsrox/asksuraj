@@ -74,7 +74,7 @@ Key responsibilities and deliverables:
   },
 
   contact: {
-    text: `You can reach Suraj at **[surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com)** or explore his code on **[GitHub](https://github.com/surajsrox)**.`,
+    text: `You can reach Suraj at **[surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com)**, connect on **[LinkedIn](https://www.linkedin.com/in/suraj-singh-a16172382/)**, or explore his code on **[GitHub](https://github.com/surajsrox)**.`,
   },
 
   hello: {

@@ -16,7 +16,7 @@ const TOOL_MAP: Array<{ keywords: string[]; match: StructuredMatch }> = [
     keywords: ["email", "mail", "reach out", "contact him", "contact info", "get in touch", "contact suraj"],
     match: {
       category: "contact",
-      response: "You can reach Suraj at [surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com) or view his work on [GitHub](https://github.com/surajsrox).",
+      response: "You can reach Suraj at [surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com), connect on [LinkedIn](https://www.linkedin.com/in/suraj-singh-a16172382/), or view his work on [GitHub](https://github.com/surajsrox).",
     },
   },
   {
@@ -37,7 +37,7 @@ const TOOL_MAP: Array<{ keywords: string[]; match: StructuredMatch }> = [
     keywords: ["linkedin", "connect with him"],
     match: {
       category: "linkedin",
-      response: "You can reach Suraj by email at [surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com) or connect via [GitHub](https://github.com/surajsrox).",
+      response: "Suraj's LinkedIn is [linkedin.com/in/suraj-singh-a16172382](https://www.linkedin.com/in/suraj-singh-a16172382/). You can also reach him by email at [surajsinghchauhan1709@gmail.com](mailto:surajsinghchauhan1709@gmail.com) or on [GitHub](https://github.com/surajsrox).",
     },
   },
   {
