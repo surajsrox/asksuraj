@@ -3,8 +3,5 @@ services:
     name: asksuraj
     runtime: node
     plan: free
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm build
-    startCommand: pnpm start
-    envVars:
-      - key: NODE_ENV
-        value: production
+    buildCommand: pnpm install --prod=false && pnpm build
+    startCommand: NODE_ENV=production node dist/index.js
